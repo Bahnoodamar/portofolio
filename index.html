@@ -12,7 +12,9 @@
 <meta property="og:image" content="https://res.cloudinary.com/iw92fhyf/image/upload/f_auto,q_auto,w_1200/v1793268306/IGR_COVER_alt_1_2x.webp">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--bg:#f4f4f2;--card:#fff;--ink:#16161a;--mute:#6b6b72;--line:#e2e2de;--accent:#e8470f}
+:root{--bg:#f4f4f2;--card:#fff;--surface:#fff;--ink:#16161a;--mute:#6b6b72;--line:#e2e2de;--accent:#e8470f;--on-ink:#fff;--thumb:#e9e9e5;--deep:#16161a;--deep-ink:#f2f2f0;--deep-mute:#c9c9c6;--deep-line:#34343a;--shadow:rgba(0,0,0,.08);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-tema=terang]){--bg:#121214;--card:#1b1b1f;--surface:#1b1b1f;--ink:#ececea;--mute:#9d9da5;--line:#2d2d33;--accent:#ff6b35;--on-ink:#121214;--thumb:#25252a;--deep:#0a0a0c;--deep-ink:#ececea;--deep-mute:#a8a8ae;--deep-line:#26262b;--shadow:rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-tema=gelap]{--bg:#121214;--card:#1b1b1f;--surface:#1b1b1f;--ink:#ececea;--mute:#9d9da5;--line:#2d2d33;--accent:#ff6b35;--on-ink:#121214;--thumb:#25252a;--deep:#0a0a0c;--deep-ink:#ececea;--deep-mute:#a8a8ae;--deep-line:#26262b;--shadow:rgba(0,0,0,.4);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -22,21 +24,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 </head>
 <body>
 
 <!-- ============ HEADER ============ -->
 <style>
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
 .logo{font-weight:700;text-decoration:none;white-space:nowrap;flex:none}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav a{padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--mute);white-space:nowrap}
+nav a{flex:none;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--mute);white-space:nowrap}
 nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
+.tema{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;padding:0}
+.tema:hover{border-color:var(--ink)}
+.tema svg{width:18px;height:18px}
+.kanan{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1}
 </style>
 <header>
   <div class="wrap">
     <a class="logo" href="https://desain.bahnoo.com/">Bahnoo Damar</a>
+    <div class="kanan">
     <nav aria-label="Menu utama">
       <a href="#galeri" aria-current="page">Galeri</a>
       <a href="#tentang">Tentang</a>
@@ -44,6 +52,10 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
       <a href="https://www.bahnoo.my.id/">Toko</a>
       <a href="https://desain.bahnoo.com/cv.html">CV</a>
     </nav>
+    <button class="tema" id="tema" aria-label="Ganti ke mode gelap" title="Ganti mode terang/gelap">
+      <svg id="ikonTema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    </div>
   </div>
 </header>
 
@@ -54,7 +66,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
 .intro p{margin:0;color:var(--mute);max-width:62ch;font-size:17px}
 .intro .aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink)}
-.btn.utama{background:var(--ink);color:#fff}
+.btn.utama{background:var(--ink);color:var(--on-ink)}
 </style>
 <section class="intro wrap">
   <h1>Aldila Dwiki Himawan</h1>
@@ -71,9 +83,9 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
 .baris{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:6px}
 .baris b{font-size:13px;font-weight:600;color:var(--mute)}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.chip{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .chip:hover{border-color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .chip .n{font-size:12px;opacity:.6}
 .kelompok{display:flex;gap:6px;flex:none;padding-right:10px;margin-right:4px;border-right:1px solid var(--line)}
 .kelompok:last-child{border-right:0}
@@ -95,8 +107,8 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:24px 0 56px}
 .card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.thumb{aspect-ratio:1;background:#e9e9e5;position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow)}
+.thumb{aspect-ratio:1;background:var(--thumb);position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb.rusak img{display:none}
 .thumb.rusak::after{content:"Gambar tidak tersedia";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mute)}
@@ -110,7 +122,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
 .lebih{font-size:12px;color:var(--mute);flex:none}
 .sw{display:flex;gap:4px;flex:none}
 .ico{width:26px;height:26px;border-radius:6px;border:1px solid var(--ink);background:none;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0;letter-spacing:-.02em}
-.ico:hover{background:var(--ink);color:#fff}
+.ico:hover{background:var(--ink);color:var(--on-ink)}
 .tag.aktif,.ico.aktif{background:var(--accent);border-color:var(--accent);color:#fff}
 .contoh{font-size:13px;color:var(--mute);padding-top:16px}
 </style>
@@ -123,7 +135,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
 
 <!-- ============ DETAIL (saat kartu dibuka) ============ -->
 <style>
-dialog{border:0;border-radius:14px;padding:0;max-width:min(860px,94vw);width:100%;background:#fff;color:var(--ink)}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(10,10,12,.6)}
 .dlg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 .dlg img{width:100%;height:100%;max-height:80vh;object-fit:contain;background:#111}
@@ -131,7 +143,7 @@ dialog::backdrop{background:rgba(10,10,12,.6)}
 .dlg h2{margin:0;font-size:22px;line-height:1.25}
 .grup b{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;font-weight:600}
 .grup div{display:flex;flex-wrap:wrap;gap:6px}
-.tutup{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;line-height:1}
+.tutup{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);opacity:.92;font-size:20px;line-height:1}
 @media(max-width:700px){.dlg{grid-template-columns:minmax(0,1fr)}.dlg img{max-height:55vh}}
 </style>
 <dialog id="dlg" aria-label="Detail karya">
@@ -141,12 +153,12 @@ dialog::backdrop{background:rgba(10,10,12,.6)}
 
 <!-- ============ TENTANG & KONTAK ============ -->
 <style>
-.bawah{background:var(--ink);color:#f2f2f0;padding:56px 0}
+.bawah{background:var(--deep);color:var(--deep-ink);padding:56px 0}
 .bawah .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
 .bawah h2{margin:0 0 12px;font-size:26px}
-.bawah p{margin:0 0 10px;color:#c9c9c6;max-width:60ch}
-.kontak a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #34343a;text-decoration:none}
-.kontak a span:last-child{color:#c9c9c6;overflow-wrap:anywhere;text-align:right}
+.bawah p{margin:0 0 10px;color:var(--deep-mute);max-width:60ch}
+.kontak a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--deep-line);text-decoration:none}
+.kontak a span:last-child{color:var(--deep-mute);overflow-wrap:anywhere;text-align:right}
 .kontak a:hover span:first-child{color:var(--accent)}
 footer{padding:20px 0;font-size:13px;color:var(--mute)}
 </style>
@@ -276,9 +288,11 @@ function buatFilter(){
         if (!anggota.length) return '';
         return `<span class="kelompok">${tombol('grup', g, 'chip sub')}${anggota.map(sw => tombol('software', sw)).join('')}</span>`;
       }).join('');
+      if (!isi) return '';
       return `<div class="baris"><b>${label}</b><div class="chips lipat">${isi}</div></div>`;
     }
     const nilai = [...new Set(data.flatMap(d => d[kat]))].sort((a,b)=>hitung(kat,b)-hitung(kat,a));
+    if (!nilai.length) return '';
     return `<div class="baris"><b>${label}</b><div class="chips">${nilai.map(v =>
       `<button class="chip" data-kat="${kat}" data-nilai="${esc(v)}" aria-pressed="${!!aktif && aktif.kat===kat && aktif.nilai===v}">${esc(v)} <span class="n">${hitung(kat,v)}</span></button>`
     ).join('')}</div></div>`;
@@ -340,6 +354,24 @@ document.addEventListener('keydown', e => {
 });
 $('tutup').addEventListener('click', () => $('dlg').close());
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+
+const BULAN='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const MATAHARI='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const sistemGelap = matchMedia('(prefers-color-scheme: dark)');
+const temaAktif = () => document.documentElement.dataset.tema || (sistemGelap.matches ? 'gelap' : 'terang');
+function segarkanTombol(){
+  const gelap = temaAktif() === 'gelap';
+  $('ikonTema').innerHTML = gelap ? MATAHARI : BULAN;
+  $('tema').setAttribute('aria-label', gelap ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+}
+$('tema').addEventListener('click', () => {
+  const baru = temaAktif() === 'gelap' ? 'terang' : 'gelap';
+  document.documentElement.dataset.tema = baru;
+  try{ localStorage.setItem('tema', baru); }catch(e){}
+  segarkanTombol();
+});
+sistemGelap.addEventListener('change', segarkanTombol);
+segarkanTombol();
 
 muat();
 }
