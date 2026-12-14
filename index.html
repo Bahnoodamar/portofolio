@@ -1,320 +1,348 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeri Portofolio Bahnoo</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f4f4f5;
-      margin: 0;
-      padding: 0;
-      color: #18181b;
-    }
-
-    /* --- STYLING NAVBAR BARU --- */
-    .navbar {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e4e4e7;
-      padding: 16px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-    }
-
-    .navbar-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .navbar-brand {
-      font-weight: 700;
-      font-size: 18px;
-      color: #18181b;
-      text-decoration: none;
-    }
-
-    .navbar-menu {
-      display: flex;
-      gap: 16px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      flex-wrap: wrap;
-    }
-
-    .navbar-menu a {
-      text-decoration: none;
-      color: #52525b;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .navbar-menu a:hover,
-    .navbar-menu a.active {
-      color: #18181b;
-      font-weight: 600;
-    }
-    /* --- AKHIR STYLING NAVBAR --- */
-
-    .main-container {
-      padding: 40px 20px;
-    }
-
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-      font-weight: 700;
-    }
-
-    .filter-container {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 30px;
-    }
-
-    .filter-btn {
-      background: #ffffff;
-      border: 1px solid #e4e4e7;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-weight: 500;
-    }
-
-    .filter-btn:hover, .filter-btn.active {
-      background: #18181b;
-      color: #ffffff;
-      border-color: #18181b;
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .card:hover { transform: translateY(-4px); }
-
-    .card-image-wrapper {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background-color: #e4e4e7;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-content {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex-grow: 1;
-      background: #ffffff;
-    }
-
-    .card-publisher {
-      font-size: 10px;
-      color: #71717a;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-weight: 600;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.4;
-      color: #27272a;
-      font-weight: 500;
-    }
-
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 4px;
-    }
-
-    .tag-badge {
-      font-size: 9px;
-      background: #f4f4f5;
-      color: #71717a;
-      padding: 2px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .loading { text-align: center; color: #71717a; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri Portofolio Bahnoo · Aldila Dwiki Himawan</title>
+<meta name="description" content="Portofolio desain grafis Aldila Dwiki Himawan (Bahnoo Damar): konten media sosial, motion, video, infografis, tipografi, dan sampul buku untuk Kohler, Oona Insurance, Acitelkom, Rodalink, dan lainnya.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Galeri Portofolio Bahnoo">
+<meta property="og:description" content="Karya desain grafis, motion, dan video. Saring per klien, jenis karya, atau software.">
+<meta property="og:url" content="https://desain.bahnoo.com/">
+<meta property="og:image" content="https://res.cloudinary.com/iw92fhyf/image/upload/f_auto,q_auto,w_1200/v1793268306/IGR_COVER_alt_1_2x.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#16161a;--mute:#6b6b72;--line:#e2e2de;--accent:#e8470f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-  <!-- NAVBAR ATAS -->
-  <nav class="navbar">
-    <div class="navbar-container">
-      <a href="#" class="navbar-brand">Bahnoo Damar</a>
-      <ul class="navbar-menu">
-        <li><a href="#" class="active">Utama</a></li>
-        <li><a href="https://desain.bahnoo.com/" target="_blank">Blog Portofolio</a></li>
-        <li><a href="https://www.bahnoo.my.id/" target="_blank">Toko</a></li>
-        <li><a href="cv.html">Curriculum Vitae</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- KONTEN UTAMA GALERI -->
-  <div class="main-container">
-    <h1>Galeri Portofolio</h1>
-    
-    <div class="filter-container" id="filter-container"></div>
-    <div id="status" class="loading">Memuat portofolio...</div>
-    <div class="portfolio-grid" id="portfolio"></div>
+<!-- ============ HEADER ============ -->
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{font-weight:700;text-decoration:none;white-space:nowrap;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--mute);white-space:nowrap}
+nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://desain.bahnoo.com/">Bahnoo Damar</a>
+    <nav aria-label="Menu utama">
+      <a href="#galeri" aria-current="page">Galeri</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+      <a href="https://www.bahnoo.my.id/">Toko</a>
+      <a href="https://desain.bahnoo.com/cv.html">CV</a>
+    </nav>
   </div>
+</header>
 
-  <script>
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQOs2FCesmwrvVJIUbpPJG8gwl3RqZovqA6nwKRyslPGTC84hTMZZgXYvO2uf_uGXtEb5tOiMt0wS5y/pub?gid=0&single=true&output=csv";
+<!-- ============ INTRO ============ -->
+<style>
+.intro{padding-top:48px;padding-bottom:24px}
+.intro h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 10px;letter-spacing:-.01em}
+.intro p{margin:0;color:var(--mute);max-width:62ch;font-size:17px}
+.intro .aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink)}
+.btn.utama{background:var(--ink);color:#fff}
+</style>
+<section class="intro wrap">
+  <h1>Aldila Dwiki Himawan</h1>
+  <p>Desainer grafis di Gresik. Mengerjakan konten media sosial, motion, video, infografis, tipografi, dan visual produk sejak 2015.</p>
+  <div class="aksi">
+    <a class="btn utama" href="#kontak">Hubungi saya</a>
+    <a class="btn" href="https://desain.bahnoo.com/cv.html">Lihat CV</a>
+  </div>
+</section>
 
-    const container = document.getElementById('portfolio');
-    const filterContainer = document.getElementById('filter-container');
-    const statusText = document.getElementById('status');
-    let semuaKartu = [];
+<!-- ============ FILTER ============ -->
+<style>
+.filter{padding:12px 0 8px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.baris{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:6px}
+.baris b{font-size:13px;font-weight:600;color:var(--mute)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .n{font-size:12px;opacity:.6}
+.kelompok{display:flex;gap:6px;flex:none;padding-right:10px;margin-right:4px;border-right:1px solid var(--line)}
+.kelompok:last-child{border-right:0}
+.chip.sub{border-style:dashed;font-weight:600}
+@media(min-width:700px){.chips.lipat{flex-wrap:wrap;row-gap:6px}}
+.status{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-top:4px;min-height:32px}
+.status strong{color:var(--ink)}
+.reset{border:0;background:none;color:var(--accent);font-weight:600;padding:6px 4px;font-size:14px}
+@media(max-width:600px){.baris{grid-template-columns:minmax(0,1fr);gap:2px}nav a{padding:8px 7px;font-size:14px}}
+</style>
+<section class="filter" id="galeri" aria-label="Saring karya">
+  <div class="wrap">
+    <div id="filterRows"></div>
+    <div class="status" id="status" aria-live="polite">Memuat portofolio…</div>
+  </div>
+</section>
 
-    function parseCSV(text) {
-      const lines = text.split('\n');
-      return lines.map(line => {
-        const regex = /(?:,|\n|^)("(?:(?:"")*[^"]*)*"|[^",\n]*)/g;
-        const matches = [];
-        let match;
-        while ((match = regex.exec(line)) !== null) {
-          let val = match[1].replace(/^"|"$/g, '').trim();
-          matches.push(val);
-        }
-        return matches;
-      });
+<!-- ============ GRID ============ -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:24px 0 56px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.thumb{aspect-ratio:1;background:#e9e9e5;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.rusak img{display:none}
+.thumb.rusak::after{content:"Gambar tidak tersedia";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.isi{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.klien{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.judul{font-weight:600;font-size:16px;line-height:1.3;margin:0}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.tags{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.tag{flex:none;border:1px solid var(--line);background:none;border-radius:6px;font-size:12px;padding:3px 8px;color:var(--ink);white-space:nowrap}
+.tag:hover{border-color:var(--ink)}
+.lebih{font-size:12px;color:var(--mute);flex:none}
+.sw{display:flex;gap:4px;flex:none}
+.ico{width:26px;height:26px;border-radius:6px;border:1px solid var(--ink);background:none;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0;letter-spacing:-.02em}
+.ico:hover{background:var(--ink);color:#fff}
+.tag.aktif,.ico.aktif{background:var(--accent);border-color:var(--accent);color:#fff}
+.contoh{font-size:13px;color:var(--mute);padding-top:16px}
+</style>
+<main class="wrap">
+    <div class="grid" id="grid"></div>
+  <noscript>
+    <p>Galeri ini butuh JavaScript untuk menampilkan filter. Daftar karya lengkap bisa dilihat di <a href="https://desain.bahnoo.com/cv.html">halaman CV</a>.</p>
+  </noscript>
+</main>
+
+<!-- ============ DETAIL (saat kartu dibuka) ============ -->
+<style>
+dialog{border:0;border-radius:14px;padding:0;max-width:min(860px,94vw);width:100%;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(10,10,12,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.dlg img{width:100%;height:100%;max-height:80vh;object-fit:contain;background:#111}
+.dlg .ket{padding:22px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{margin:0;font-size:22px;line-height:1.25}
+.grup b{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;font-weight:600}
+.grup div{display:flex;flex-wrap:wrap;gap:6px}
+.tutup{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;line-height:1}
+@media(max-width:700px){.dlg{grid-template-columns:minmax(0,1fr)}.dlg img{max-height:55vh}}
+</style>
+<dialog id="dlg" aria-label="Detail karya">
+  <button class="tutup" id="tutup" aria-label="Tutup">×</button>
+  <div class="dlg" id="dlgIsi"></div>
+</dialog>
+
+<!-- ============ TENTANG & KONTAK ============ -->
+<style>
+.bawah{background:var(--ink);color:#f2f2f0;padding:56px 0}
+.bawah .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+.bawah h2{margin:0 0 12px;font-size:26px}
+.bawah p{margin:0 0 10px;color:#c9c9c6;max-width:60ch}
+.kontak a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #34343a;text-decoration:none}
+.kontak a span:last-child{color:#c9c9c6;overflow-wrap:anywhere;text-align:right}
+.kontak a:hover span:first-child{color:var(--accent)}
+footer{padding:20px 0;font-size:13px;color:var(--mute)}
+</style>
+<section class="bawah">
+  <div class="wrap">
+    <div id="tentang">
+      <h2>Tentang</h2>
+      <p>Lulusan Desain Interior ITS Surabaya. Pernah bekerja di Good News From Indonesia, Rodalink, dan Prodesign (PT Putera Rackindo Sejahtera) sebagai marketplace lead.</p>
+      <p>Sekarang freelance untuk klien seperti Kohler dan Oona Insurance (lewat Adakita), Fjord Motion, dan Herodeco.</p>
+    </div>
+    <div id="kontak" class="kontak">
+      <h2>Kontak</h2>
+      <a href="mailto:aldiladwikihimawan@gmail.com"><span>Email</span><span>aldiladwikihimawan@gmail.com</span></a>
+      <a href="https://wa.me/6289677411243"><span>WhatsApp</span><span>0896-7741-1243</span></a>
+      <a href="https://aldiladwiki.my.canva.site/"><span>Portofolio lain</span><span>aldiladwiki.my.canva.site</span></a>
+      <a href="https://www.bahnoo.my.id/"><span>Toko</span><span>bahnoo.my.id</span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© Bahnoo Damar · desain.bahnoo.com</div></footer>
+
+<script>
+{
+/* ================= PENGATURAN =================
+   Isi SHEET_CSV_URL dengan link CSV Google Sheets
+   (File > Bagikan > Publikasikan ke web > CSV).
+   Kolom sheet: judul | gambar | url | klien | jenis | software
+   Isi kolom tag dipisah koma, mis. "Feed, Carousel".
+   Kalau kosong atau gagal dimuat, dipakai data CONTOH. */
+const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSwEJlWTOyI3OIthwQbefSZDIIkrVrKemyXB9Twp62ajlOV8rrYVUvIFbbxwv4XAcS9jTh8P1MIdx7m/pub?gid=0&single=true&output=csv';
+const MAKS_BADGE_JENIS = 2;
+
+/* Singkatan ikon software. Tambah baris baru di sini kalau ada software lain. */
+const IKON = {
+  'Photoshop':'Ps','Illustrator':'Ai','InDesign':'Id','After Effects':'Ae',
+  'Premiere Pro':'Pr','3ds Max':'3ds','SketchUp':'Su','AutoCAD':'Cad',
+  'CorelDRAW':'Cdr','Canva':'Cv','Lightroom':'Lr','Figma':'Fg',
+  'Affinity':'Af','Affinity Photo':'AfP','Affinity Designer':'AfD',
+  'Photocraft':'Pc','Vectorcraft':'Vc'
+};
+
+/* Kelompok software. Satu software boleh masuk lebih dari satu kelompok
+   (mis. Affinity versi baru yang menggabungkan piksel dan vektor).
+   Software yang tidak terdaftar di sini masuk kelompok "Lainnya". */
+const GRUP = {
+  'Photoshop':['Piksel'],'Affinity Photo':['Piksel'],'Photocraft':['Piksel'],'Lightroom':['Piksel'],
+  'Illustrator':['Vektor'],'Affinity Designer':['Vektor'],'Vectorcraft':['Vektor'],'CorelDRAW':['Vektor'],
+  'Affinity':['Piksel','Vektor'],
+  'After Effects':['Video'],'Premiere Pro':['Video'],
+  'InDesign':['Layout'],'Canva':['Layout'],
+  '3ds Max':['3D'],'SketchUp':['3D'],'AutoCAD':['3D']
+};
+const URUTAN_GRUP = ['Piksel','Vektor','Video','Layout','3D','Lainnya'];
+const grupDari = sw => GRUP[sw] || ['Lainnya'];
+
+const CL = 'https://res.cloudinary.com/iw92fhyf/image/upload/';
+const CONTOH = [
+  ['Salah Kaprah Pengertian Polis', CL+'v1793268759/0cover.webp','', 'Oona','Video, YouTube','Premiere Pro, After Effects'],
+  ['Registrasi Garansi', CL+'v1793268306/IGR_COVER_alt_1_2x.webp','', 'Kohler','Reels, Motion','After Effects, Premiere Pro'],
+  ['Dirancang untuk', CL+'v1793268058/1_2x.webp','', 'Kohler','Feed, Carousel','Photocraft'],
+  ['Blending', CL+'v1793267597/1blending.webp','', 'Kohler','Feed, Carousel','Photoshop'],
+  ['Hari Batik', CL+'v1793267005/1a.webp','', 'Acitelkom','Feed','Photocraft, Vectorcraft'],
+  ['Soft Tones', CL+'v1793267483/1softtones.webp','', 'Kohler','Feed, Carousel','Photoshop'],
+  ['Hari Kesaktian Pancasila', CL+'v1793266899/Document.webp','', 'Acitelkom','Feed','Photoshop, Illustrator'],
+  ['Webinar Master Your Emotions', CL+'v1793266699/1webinar.webp','', 'Acitelkom','Feed, Carousel','Affinity Photo, Affinity Designer'],
+  ['Tipografi Aksara Jawa', CL+'f_auto,q_auto/1','', 'Aksara Dinusantara','Feed, Tipografi, Aksara Jawa','Vectorcraft'],
+  ['Quiz Time', CL+'f_auto,q_auto/3','', 'Oona','Feed, Video','After Effects'],
+  ['Ramp Polygon Helmet', CL+'v1789103064/35755853_2069499909758982_4263564814413987840_n.jpg.jpg','', 'Rodalink','Video','Premiere Pro'],
+  ['Oriana', CL+'v1789145022/COVER_alt2.webp','', 'Kohler','Reels','After Effects, Premiere Pro'],
+  ['Quiz Time Flip Card', CL+'v1789145231/mpv-shot0004.webp','', 'Oona','Reels, Motion','After Effects'],
+  ['Dana Darurat', CL+'v1789145494/753287894_18087788018431211_786577686132464498_n.jpg.jpg','', 'Oona','Feed, Carousel','Photocraft, Vectorcraft']
+];
+
+const KATEGORI = [['klien','Klien'],['jenis','Jenis'],['software','Software']];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pisah = s => (s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const kecilkan = u => u.includes('res.cloudinary.com') ? u.replace(/\/upload\/(f_auto,q_auto\/)?/, '/upload/f_auto,q_auto,w_600/') : u;
+
+let data = [], aktif = null; // aktif = {kat:'jenis', nilai:'Motion'} atau null
+
+function bacaCSV(teks){
+  const baris = []; let sel = '', row = [], kutip = false;
+  for (let i = 0; i < teks.length; i++){
+    const c = teks[i];
+    if (kutip){ if (c === '"' && teks[i+1] === '"'){ sel += '"'; i++; } else if (c === '"') kutip = false; else sel += c; }
+    else if (c === '"') kutip = true;
+    else if (c === ','){ row.push(sel); sel = ''; }
+    else if (c === '\n'){ row.push(sel); baris.push(row); row = []; sel = ''; }
+    else if (c !== '\r') sel += c;
+  }
+  if (sel || row.length){ row.push(sel); baris.push(row); }
+  return baris;
+}
+
+function jadikanItem(r){
+  return { judul:r[0]||'', gambar:r[1]||'', url:r[2]||'', klien:pisah(r[3]), jenis:pisah(r[4]), software:pisah(r[5]) };
+}
+
+async function muat(){
+  let pesan = '';
+  if (SHEET_CSV_URL){
+    try{
+      const res = await fetch(SHEET_CSV_URL);
+      if (!res.ok) throw 0;
+      const rows = bacaCSV(await res.text()).slice(1).filter(r => r[0]);
+      data = rows.map(jadikanItem);
+    }catch(e){ pesan = 'Data terbaru gagal dimuat, menampilkan sebagian karya. '; }
+  }
+  /* Cadangan: hanya dipakai kalau sheet gagal dimuat. Tag software dikosongkan supaya tidak menampilkan data tebakan. */
+  if (!data.length) data = CONTOH.map(r => jadikanItem(SHEET_CSV_URL ? [...r.slice(0,5), ''] : r));
+  buatFilter();
+  tampilkan(pesan);
+}
+
+function punya(d, kat, nilai){ return kat === 'grup' ? d.software.some(sw => grupDari(sw).includes(nilai)) : d[kat].includes(nilai); }
+function hitung(kat, nilai){ return data.filter(d => punya(d, kat, nilai)).length; }
+
+function buatFilter(){
+  const semua = `<div class="baris"><b></b><div class="chips"><button class="chip" data-kat="" data-nilai="" aria-pressed="${!aktif}">Semua <span class="n">${data.length}</span></button></div></div>`;
+  const tombol = (kat, v, kelas='chip') => `<button class="${kelas}" data-kat="${kat}" data-nilai="${esc(v)}" aria-pressed="${!!aktif && aktif.kat===kat && aktif.nilai===v}">${esc(v)} <span class="n">${hitung(kat,v)}</span></button>`;
+  $('filterRows').innerHTML = semua + KATEGORI.map(([kat,label]) => {
+    if (kat === 'software'){
+      const semuaSw = [...new Set(data.flatMap(d => d.software))];
+      const isi = URUTAN_GRUP.map(g => {
+        const anggota = semuaSw.filter(sw => grupDari(sw).includes(g));
+        if (!anggota.length) return '';
+        return `<span class="kelompok">${tombol('grup', g, 'chip sub')}${anggota.map(sw => tombol('software', sw)).join('')}</span>`;
+      }).join('');
+      return `<div class="baris"><b>${label}</b><div class="chips lipat">${isi}</div></div>`;
     }
+    const nilai = [...new Set(data.flatMap(d => d[kat]))].sort((a,b)=>hitung(kat,b)-hitung(kat,a));
+    return `<div class="baris"><b>${label}</b><div class="chips">${nilai.map(v =>
+      `<button class="chip" data-kat="${kat}" data-nilai="${esc(v)}" aria-pressed="${!!aktif && aktif.kat===kat && aktif.nilai===v}">${esc(v)} <span class="n">${hitung(kat,v)}</span></button>`
+    ).join('')}</div></div>`;
+  }).join('');
+}
 
-    async function muatPortofolio() {
-      try {
-        const resSheet = await fetch(SHEET_CSV_URL);
-        const csvText = await resSheet.text();
-        const rows = parseCSV(csvText);
+function cocok(d){ return !aktif || punya(d, aktif.kat, aktif.nilai); }
+function isAktif(kat, v){ return aktif && aktif.kat===kat && aktif.nilai===v ? ' aktif' : ''; }
 
-        const dataRows = rows.filter(row => row[0] && row[0].startsWith('http'));
+function kartu(d, i){
+  const jenis = d.jenis.slice(0, MAKS_BADGE_JENIS);
+  const sisa = d.jenis.length - jenis.length;
+  return `<article class="card" data-i="${i}" tabindex="0" aria-label="${esc(d.judul)}">
+    <div class="thumb"><img src="${esc(kecilkan(d.gambar))}" alt="${esc(d.judul)}" loading="lazy"></div>
+    <div class="isi">
+      <span class="klien">${esc(d.klien.join(', '))}</span>
+      <h3 class="judul">${esc(d.judul)}</h3>
+      <div class="meta">
+        <div class="tags">${jenis.map(v=>`<button class="tag${isAktif('jenis',v)}" data-kat="jenis" data-nilai="${esc(v)}">${esc(v)}</button>`).join('')}${sisa>0?`<span class="lebih">+${sisa}</span>`:''}</div>
+        <div class="sw">${d.software.map(v=>`<button class="ico${isAktif('software',v)}" data-kat="software" data-nilai="${esc(v)}" title="${esc(v)}" aria-label="${esc(v)}">${esc(IKON[v]||v.slice(0,2))}</button>`).join('')}</div>
+      </div>
+    </div>
+  </article>`;
+}
 
-        if (dataRows.length === 0) {
-          statusText.innerText = "Belum ada data di Google Sheets.";
-          return;
-        }
+function tampilkan(pesan=''){
+  const hasil = data.map((d,i)=>[d,i]).filter(([d])=>cocok(d));
+  $('grid').innerHTML = hasil.map(([d,i])=>kartu(d,i)).join('') || '<p>Belum ada karya untuk tag ini.</p>';
+  $('grid').querySelectorAll('.thumb img').forEach(img => img.addEventListener('error', () => img.parentElement.classList.add('rusak'), {once:true}));
+  $('status').innerHTML = esc(pesan) + (aktif
+    ? `<span><strong>${esc(aktif.kat==='grup' ? 'Semua karya '+aktif.nilai.toLowerCase() : aktif.nilai)}</strong> · ${hasil.length} karya</span><button class="reset" id="reset">Tampilkan semua</button>`
+    : `<span>Menampilkan <strong>${hasil.length}</strong> karya</span>`);
+}
 
-        const setTag = new Set();
+function pilih(kat, nilai){
+  aktif = (!kat || (aktif && aktif.kat===kat && aktif.nilai===nilai)) ? null : {kat, nilai};
+  buatFilter(); tampilkan();
+  const f = $('galeri'); if (f.getBoundingClientRect().top < 0) f.scrollIntoView({behavior:'smooth'});
+}
 
-        semuaKartu = dataRows.map(row => {
-          const url = row[0];             
-          const customAkun = row[1];      
-          const customCaption = row[2];   
-          const rawTags = row[3] || '';   
-          const customGambar = row[4];   
+function buka(i){
+  const d = data[i];
+  const grup = KATEGORI.filter(([k])=>d[k].length).map(([k,label]) =>
+    `<div class="grup"><b>${label}</b><div>${d[k].map(v=>`<button class="tag" data-kat="${k}" data-nilai="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`).join('');
+  $('dlgIsi').innerHTML = `<img src="${esc(d.gambar.replace('/upload/f_auto,q_auto/','/upload/').replace('/upload/','/upload/f_auto,q_auto,w_1200/'))}" alt="${esc(d.judul)}">
+    <div class="ket"><h2>${esc(d.judul)}</h2>${grup}${d.url?`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Lihat karya asli</a>`:''}</div>`;
+  $('dlg').showModal();
+}
 
-          const tagsArray = rawTags.split(',').map(t => t.trim()).filter(t => t !== '');
-          tagsArray.forEach(t => setTag.add(t));
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-kat]');
+  if (t){ e.stopPropagation(); if ($('dlg').open) $('dlg').close(); pilih(t.dataset.kat, t.dataset.nilai); return; }
+  if (e.target.id === 'reset'){ pilih(null); return; }
+  const c = e.target.closest('.card'); if (c) buka(+c.dataset.i);
+});
+document.addEventListener('keydown', e => {
+  const c = e.target.closest && e.target.closest('.card');
+  if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); buka(+c.dataset.i); }
+});
+$('tutup').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
 
-          return {
-            url,
-            gambar: customGambar || 'https://via.placeholder.com/400x400?text=No+Image',
-            akun: customAkun || 'Instagram',
-            judul: customCaption || 'Tanpa Judul',
-            tags: tagsArray
-          };
-        });
-
-        statusText.style.display = 'none';
-        buatTombolFilter(Array.from(setTag));
-        tampilkanKartu(semuaKartu);
-
-      } catch (error) {
-        console.error("Gagal mengambil data:", error);
-        statusText.innerText = "Gagal memuat data dari Google Sheets.";
-      }
-    }
-
-    function buatTombolFilter(daftarTag) {
-      let html = `<button class="filter-btn active" onclick="filterPortofolio('all', this)">Semua</button>`;
-      daftarTag.forEach(tag => {
-        html += `<button class="filter-btn" onclick="filterPortofolio('${tag}', this)">${tag}</button>`;
-      });
-      filterContainer.innerHTML = html;
-    }
-
-    function tampilkanKartu(itemArray) {
-      container.innerHTML = '';
-      itemArray.forEach(item => {
-        const tagBadges = item.tags.map(t => `<span class="tag-badge">${t}</span>`).join('');
-        
-        const kartuHTML = `
-          <a href="${item.url}" target="_blank" class="card">
-            <div class="card-image-wrapper">
-              <img src="${item.gambar}" alt="${item.judul}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x400?text=Gambar+Error'">
-            </div>
-            <div class="card-content">
-              <span class="card-publisher">${item.akun}</span>
-              <h3 class="card-title">${item.judul}</h3>
-              <div class="card-tags">${tagBadges}</div>
-            </div>
-          </a>
-        `;
-        container.innerHTML += kartuHTML;
-      });
-    }
-
-    function filterPortofolio(tagPilihan, btnElement) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      btnElement.classList.add('active');
-
-      if (tagPilihan === 'all') {
-        tampilkanKartu(semuaKartu);
-      } else {
-        const hasilFilter = semuaKartu.filter(item => item.tags.includes(tagPilihan));
-        tampilkanKartu(hasilFilter);
-      }
-    }
-
-    muatPortofolio();
-  </script>
+muat();
+}
+</script>
 </body>
 </html>
