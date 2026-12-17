@@ -122,8 +122,12 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
 .lebih{font-size:12px;color:var(--mute);flex:none}
 .sw{display:flex;gap:4px;flex:none}
 .ico{width:26px;height:26px;border-radius:6px;border:1px solid var(--ink);background:none;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0;letter-spacing:-.02em}
-.ico:hover{background:var(--ink);color:var(--on-ink)}
-.tag.aktif,.ico.aktif{background:var(--accent);border-color:var(--accent);color:#fff}
+.ico:hover{filter:brightness(1.12)}
+.ico.aktif{outline:2px solid var(--accent);outline-offset:2px}
+:root{--garis-putih:#16161a}
+@media (prefers-color-scheme:dark){:root:not([data-tema=terang]){--garis-putih:#ffffff}}
+:root[data-tema=gelap]{--garis-putih:#ffffff}
+.tag.aktif{background:var(--accent);border-color:var(--accent);color:#fff}
 .contoh{font-size:13px;color:var(--mute);padding-top:16px}
 </style>
 <main class="wrap">
@@ -197,8 +201,29 @@ const IKON = {
   'Premiere Pro':'Pr','3ds Max':'3ds','SketchUp':'Su','AutoCAD':'Cad',
   'CorelDRAW':'Cdr','Canva':'Cv','Lightroom':'Lr','Figma':'Fg',
   'Affinity':'Af','Affinity Photo':'AfP','Affinity Designer':'AfD',
-  'Photocraft':'Pc','Vectorcraft':'Vc'
+  'Photocraft':'Pc','Vectorcraft':'Vc','Generative AI':'AI'
 };
+
+/* Warna ikon software: [warna isi, warna teks]. Ganti kode hex sesuka hati.
+   Software yang tidak ada di sini tampil sebagai ikon bergaris tanpa isi. */
+const WARNA = {
+  'Generative AI':['#ffffff','#000000'],
+  // Piksel: hijau toska
+  'Photoshop':['#0f766e','#ffffff'],'Affinity Photo':['#14b8a6','#04201d'],
+  'Photocraft':['#2dd4bf','#04201d'],'Lightroom':['#115e59','#ffffff'],
+  // Vektor: kuning tua
+  'Illustrator':['#d97706','#1c1100'],'Affinity Designer':['#f59e0b','#1c1100'],
+  'Vectorcraft':['#fbbf24','#1c1100'],'CorelDRAW':['#92400e','#ffffff'],
+  // Piksel + Vektor
+  'Affinity':['#475569','#ffffff'],
+  // Video: ungu
+  'After Effects':['#6d28d9','#ffffff'],'Premiere Pro':['#a78bfa','#1a0b3d'],
+  // Layout: merah muda
+  'InDesign':['#be185d','#ffffff'],'Canva':['#f9a8d4','#3b0a24'],
+  // 3D: abu kebiruan
+  '3ds Max':['#334155','#ffffff'],'SketchUp':['#64748b','#ffffff'],'AutoCAD':['#94a3b8','#0f172a']
+};
+const gayaIkon = v => WARNA[v] ? ` style="background:${WARNA[v][0]};color:${WARNA[v][1]};border-color:${WARNA[v][0]==='#ffffff'?'var(--garis-putih)':WARNA[v][0]}"` : '';
 
 /* Kelompok software. Satu software boleh masuk lebih dari satu kelompok
    (mis. Affinity versi baru yang menggabungkan piksel dan vektor).
@@ -209,9 +234,10 @@ const GRUP = {
   'Affinity':['Piksel','Vektor'],
   'After Effects':['Video'],'Premiere Pro':['Video'],
   'InDesign':['Layout'],'Canva':['Layout'],
-  '3ds Max':['3D'],'SketchUp':['3D'],'AutoCAD':['3D']
+  '3ds Max':['3D'],'SketchUp':['3D'],'AutoCAD':['3D'],
+  'Generative AI':['AI']
 };
-const URUTAN_GRUP = ['Piksel','Vektor','Video','Layout','3D','Lainnya'];
+const URUTAN_GRUP = ['Piksel','Vektor','Video','Layout','3D','AI','Lainnya'];
 const grupDari = sw => GRUP[sw] || ['Lainnya'];
 
 const CL = 'https://res.cloudinary.com/iw92fhyf/image/upload/';
@@ -312,7 +338,7 @@ function kartu(d, i){
       <h3 class="judul">${esc(d.judul)}</h3>
       <div class="meta">
         <div class="tags">${jenis.map(v=>`<button class="tag${isAktif('jenis',v)}" data-kat="jenis" data-nilai="${esc(v)}">${esc(v)}</button>`).join('')}${sisa>0?`<span class="lebih">+${sisa}</span>`:''}</div>
-        <div class="sw">${d.software.map(v=>`<button class="ico${isAktif('software',v)}" data-kat="software" data-nilai="${esc(v)}" title="${esc(v)}" aria-label="${esc(v)}">${esc(IKON[v]||v.slice(0,2))}</button>`).join('')}</div>
+        <div class="sw">${d.software.map(v=>`<button class="ico${isAktif('software',v)}"${gayaIkon(v)} data-kat="software" data-nilai="${esc(v)}" title="${esc(v)}" aria-label="${esc(v)}">${esc(IKON[v]||v.slice(0,2))}</button>`).join('')}</div>
       </div>
     </div>
   </article>`;
