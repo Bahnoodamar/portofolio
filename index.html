@@ -10,6 +10,9 @@
 <meta property="og:description" content="Karya desain grafis, motion, dan video. Saring per klien, jenis karya, atau software.">
 <meta property="og:url" content="https://desain.bahnoo.com/">
 <meta property="og:image" content="https://res.cloudinary.com/iw92fhyf/image/upload/f_auto,q_auto,w_1200/v1793268306/IGR_COVER_alt_1_2x.webp">
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="preconnect" href="https://docs.google.com">
+<link rel="dns-prefetch" href="https://sheets.googleusercontent.com">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#f4f4f2;--card:#fff;--surface:#fff;--ink:#16161a;--mute:#6b6b72;--line:#e2e2de;--accent:#e8470f;--on-ink:#fff;--thumb:#e9e9e5;--deep:#16161a;--deep-ink:#f2f2f0;--deep-mute:#c9c9c6;--deep-line:#34343a;--shadow:rgba(0,0,0,.08);color-scheme:light}
@@ -191,7 +194,7 @@ footer{padding:20px 0;font-size:13px;color:var(--mute)}
    (File > Bagikan > Publikasikan ke web > CSV).
    Kolom sheet: judul | gambar | url | klien | jenis | software
    Isi kolom tag dipisah koma, mis. "Feed, Carousel".
-   Kalau kosong atau gagal dimuat, dipakai data CONTOH. */
+   Halaman langsung menampilkan salinan data (SALINAN di bawah), lalu menggantinya dengan data terbaru dari sheet. */
 const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSwEJlWTOyI3OIthwQbefSZDIIkrVrKemyXB9Twp62ajlOV8rrYVUvIFbbxwv4XAcS9jTh8P1MIdx7m/pub?gid=0&single=true&output=csv';
 const MAKS_BADGE_JENIS = 2;
 
@@ -201,23 +204,26 @@ const IKON = {
   'Premiere Pro':'Pr','3ds Max':'3ds','SketchUp':'Su','AutoCAD':'Cad',
   'CorelDRAW':'Cdr','Canva':'Cv','Lightroom':'Lr','Figma':'Fg',
   'Affinity':'Af','Affinity Photo':'AfP','Affinity Designer':'AfD',
-  'Photocraft':'Pc','Vectorcraft':'Vc','Generative AI':'AI'
+  'Photocraft':'Pc','Vectorcraft':'Vc','Generative AI':'AI',
+  'Cavalry':'Ca','Capcut':'CC','CapCut':'CC'
 };
 
 /* Warna ikon software: [warna isi, warna teks]. Ganti kode hex sesuka hati.
+   Photoshop, Photocraft, Affinity, Premiere Pro, Cavalry: warna dipilih pemilik situs (17 Des 2026).
    Software yang tidak ada di sini tampil sebagai ikon bergaris tanpa isi. */
 const WARNA = {
   'Generative AI':['#ffffff','#000000'],
   // Piksel: hijau toska
-  'Photoshop':['#0f766e','#ffffff'],'Affinity Photo':['#14b8a6','#04201d'],
-  'Photocraft':['#2dd4bf','#04201d'],'Lightroom':['#115e59','#ffffff'],
+  'Photoshop':['#31a8ff','#0e1318'],'Affinity Photo':['#14b8a6','#04201d'],
+  'Photocraft':['#1d6ded','#ffffff'],'Lightroom':['#115e59','#ffffff'],
   // Vektor: kuning tua
   'Illustrator':['#d97706','#1c1100'],'Affinity Designer':['#f59e0b','#1c1100'],
   'Vectorcraft':['#fbbf24','#1c1100'],'CorelDRAW':['#92400e','#ffffff'],
   // Piksel + Vektor
-  'Affinity':['#475569','#ffffff'],
+  'Affinity':['#a7f175','#0e1318'],
   // Video: ungu
-  'After Effects':['#6d28d9','#ffffff'],'Premiere Pro':['#a78bfa','#1a0b3d'],
+  'After Effects':['#6d28d9','#ffffff'],'Premiere Pro':['#00005b','#ffffff'],
+  'Cavalry':['#4ffd7a','#0e1318'],
   // Layout: merah muda
   'InDesign':['#be185d','#ffffff'],'Canva':['#f9a8d4','#3b0a24'],
   // 3D: abu kebiruan
@@ -232,7 +238,7 @@ const GRUP = {
   'Photoshop':['Piksel'],'Affinity Photo':['Piksel'],'Photocraft':['Piksel'],'Lightroom':['Piksel'],
   'Illustrator':['Vektor'],'Affinity Designer':['Vektor'],'Vectorcraft':['Vektor'],'CorelDRAW':['Vektor'],
   'Affinity':['Piksel','Vektor'],
-  'After Effects':['Video'],'Premiere Pro':['Video'],
+  'After Effects':['Video'],'Premiere Pro':['Video'],'Cavalry':['Video'],'Capcut':['Video'],'CapCut':['Video'],
   'InDesign':['Layout'],'Canva':['Layout'],
   '3ds Max':['3D'],'SketchUp':['3D'],'AutoCAD':['3D'],
   'Generative AI':['AI']
@@ -241,21 +247,74 @@ const URUTAN_GRUP = ['Piksel','Vektor','Video','Layout','3D','AI','Lainnya'];
 const grupDari = sw => GRUP[sw] || ['Lainnya'];
 
 const CL = 'https://res.cloudinary.com/iw92fhyf/image/upload/';
-const CONTOH = [
-  ['Salah Kaprah Pengertian Polis', CL+'v1793268759/0cover.webp','', 'Oona','Video, YouTube','Premiere Pro, After Effects'],
-  ['Registrasi Garansi', CL+'v1793268306/IGR_COVER_alt_1_2x.webp','', 'Kohler','Reels, Motion','After Effects, Premiere Pro'],
-  ['Dirancang untuk', CL+'v1793268058/1_2x.webp','', 'Kohler','Feed, Carousel','Photocraft'],
-  ['Blending', CL+'v1793267597/1blending.webp','', 'Kohler','Feed, Carousel','Photoshop'],
-  ['Hari Batik', CL+'v1793267005/1a.webp','', 'Acitelkom','Feed','Photocraft, Vectorcraft'],
-  ['Soft Tones', CL+'v1793267483/1softtones.webp','', 'Kohler','Feed, Carousel','Photoshop'],
-  ['Hari Kesaktian Pancasila', CL+'v1793266899/Document.webp','', 'Acitelkom','Feed','Photoshop, Illustrator'],
-  ['Webinar Master Your Emotions', CL+'v1793266699/1webinar.webp','', 'Acitelkom','Feed, Carousel','Affinity Photo, Affinity Designer'],
-  ['Tipografi Aksara Jawa', CL+'f_auto,q_auto/1','', 'Aksara Dinusantara','Feed, Tipografi, Aksara Jawa','Vectorcraft'],
-  ['Quiz Time', CL+'f_auto,q_auto/3','', 'Oona','Feed, Video','After Effects'],
-  ['Ramp Polygon Helmet', CL+'v1789103064/35755853_2069499909758982_4263564814413987840_n.jpg.jpg','', 'Rodalink','Video','Premiere Pro'],
-  ['Oriana', CL+'v1789145022/COVER_alt2.webp','', 'Kohler','Reels','After Effects, Premiere Pro'],
-  ['Quiz Time Flip Card', CL+'v1789145231/mpv-shot0004.webp','', 'Oona','Reels, Motion','After Effects'],
-  ['Dana Darurat', CL+'v1789145494/753287894_18087788018431211_786577686132464498_n.jpg.jpg','', 'Oona','Feed, Carousel','Photocraft, Vectorcraft']
+/* Salinan data karya yang ditanam di halaman (diambil 17 Des 2026), supaya galeri langsung tampil.
+   Data terbaru dari Google Sheets tetap diambil di belakang layar dan menggantikan salinan ini. */
+const SALINAN = [
+  ["Cita Hati Event Carousels", "https://res.cloudinary.com/iw92fhyf/image/upload/v1797466038/cita_hati_01.webp", "https://www.instagram.com/p/Dg97Ky7k8sh/", "NEC", "Carousel, Feed", "Photocraft"],
+  ["Salah Kaprah Pengertian Polis", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793268759/0cover.webp", "https://www.youtube.com/watch?v=zxd_7TB6fZw", "Oona", "Video, YouTube", "Photoshop, Premiere Pro"],
+  ["Registrasi Garansi", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793268306/IGR_COVER_alt_1_2x.webp", "https://www.instagram.com/p/DeyftHgJBzn/", "Kohler", "Reels, Video, Motion", "Cavalry, Generative AI, Photocraft"],
+  ["Dirancang untuk", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793268058/1_2x.webp", "https://www.instagram.com/p/Delynv7GdWl/", "Kohler", "Feed, Carousel", "Photocraft"],
+  ["Blending", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793267597/1blending.webp", "https://www.instagram.com/p/DdnteLQGYYK/", "Kohler", "Feed, Carousel", "Photocraft, Generative AI"],
+  ["Hari Batik", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793267005/1a.webp", "https://www.instagram.com/p/Dd-WHyIJR3r/", "Acitelkom", "Feed", "Photocraft, Generative AI"],
+  ["Soft Tones", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793267483/1softtones.webp", "https://www.instagram.com/p/Ddfk70uGbcq/", "Kohler", "Feed, Carousel", "Photocraft, Generative AI"],
+  ["Hari Kesaktian Pancasila", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793266899/Document.webp", "https://www.instagram.com/p/Dd7yAdCJF1Q/", "Acitelkom", "Feed", "Affinity"],
+  ["Serenity", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793267281/1serenity.webp", "https://www.instagram.com/p/DdLoDRJGTDi/", "Kohler", "Feed, Carousel", "Photocraft, Generative AI"],
+  ["Webinar Master Your Emotions", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793266699/1webinar.webp", "https://www.instagram.com/p/DdQ0VnOiSqm/", "Acitelkom", "Feed, Carousel", "Affinity"],
+  ["Timeless by Design", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793267178/1timeless.webp", "https://www.instagram.com/p/DdEActpmdQW/", "Kohler", "Feed, Carousel", "Photoshop, Generative AI"],
+  ["Hari Pelanggan Nasional", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793266554/Copy_1_1.webp", "https://www.instagram.com/p/Dc2Wjukie40/", "Acitelkom", "Feed", "Photoshop, Generative AI"],
+  ["Tipografi Aksara Jawa", "https://res.cloudinary.com/iw92fhyf/image/upload/f_auto,q_auto/1", "https://www.instagram.com/p/DcvonQNid1c/", "Aksara Dinusantara", "Feed, Tipografi, Aksara Jawa", "Photoshop"],
+  ["Quiz Time", "https://res.cloudinary.com/iw92fhyf/image/upload/f_auto,q_auto/3", "https://www.instagram.com/p/DclcJUkpaax/", "Oona", "Feed, Video", "Photoshop, Premiere Pro, Generative AI"],
+  ["SpaViva", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789102901/789872931_18624200452057802_5657866902757525406_n.jpg.jpg", "https://www.instagram.com/p/DcvqVSGmaAB/", "Kohler", "Feed, Carousel", ""],
+  ["Acara", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103260/5.webp", "https://www.instagram.com/p/DclB5rkphNe/", "Acitelkom", "Feed", ""],
+  ["Ramp Polygon Helmet", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103064/35755853_2069499909758982_4263564814413987840_n.jpg.jpg", "https://web.facebook.com/rodalink.id/videos/2069492553093051/", "Rodalink", "Video", ""],
+  ["Oona & XPENG at GIIAS 2026", "https://img.youtube.com/vi/kqlV5UcpSVQ/maxresdefault.jpg", "https://www.youtube.com/watch?v=kqlV5UcpSVQ", "Oona", "Video, YouTube", "CapCut"],
+  ["Tipografi Aksara Jawa", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103143/786657276_18412881922154741_5694206371223418490_n.webp.webp", "https://www.instagram.com/p/DclNQP6CSab/", "Aksara Dinusantara", "Feed, Tipografi, Aksara Jawa", ""],
+  ["Maulid Nabi", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103320/786287786_18390727519165836_4543998674794291334_n.jpg.jpg", "https://www.instagram.com/p/DccSYEyz3Sk/", "Acitelkom", "Feed", ""],
+  ["Pray For Indonesia", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103448/2.webp", "https://www.instagram.com/p/Dca857WJro6/", "Oona", "Feed, Video", ""],
+  ["SpaViva", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103502/784077397_18620983675057802_1362242639408655775_n.jpg.jpg", "https://www.instagram.com/p/DcYAlWbmUqX/", "Kohler", "Feed, Carousel", ""],
+  ["BNI Travel Fair", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103549/777382051_18091086161431211_6673669719127107405_n.jpg.jpg", "https://www.instagram.com/p/DcS3lhlCcyH/", "Oona", "Feed, Carousel", ""],
+  ["Statement", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103694/778964138_18619998319057802_4553311696483391881_n.jpg.jpg", "https://www.instagram.com/p/DcQh9Jvma3o/", "Kohler", "Feed, Carousel", ""],
+  ["Hello Long Weekend", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789103738/773662897_18090327836431211_3094429772105777299_n.jpg.jpg", "https://www.instagram.com/p/DcBIbP0iR2h/", "Oona", "Feed, Carousel", ""],
+  ["Performance Showering", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789144790/768568025_18615270823057802_5422084670151332212_n.jpg.jpg", "https://www.instagram.com/p/DbxYcyUGXEX/", "Kohler", "Feed, Carousel", ""],
+  ["Isi Kepala Gen Sandwich", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789144858/771678075_18089931329431211_4317934115417017185_n.jpg.jpg", "https://www.instagram.com/p/Db3K5ApiYDR/", "Oona", "Feed, Carousel", ""],
+  ["Oriana", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145022/COVER_alt2.webp", "https://www.instagram.com/p/DafaFLiv_A7/", "Kohler", "Reels, Video", ""],
+  ["Quiz Time Flip Card", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145231/mpv-shot0004.webp", "https://www.instagram.com/p/DbU1l9zpbQg/", "Oona", "Reels, Video, Motion", ""],
+  ["Kohler at IBT 2026", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145364/mpv-shot0004coveribt.webp", "https://www.instagram.com/p/DZg2TuCJ2Bs/", "Kohler", "Reels, Video", ""],
+  ["To Do List saat Gajian", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145413/755871868_18088177751431211_8579939728809552018_n.jpg.jpg", "https://www.instagram.com/p/DbMz0vRpPPv/", "Oona", "Feed", ""],
+  ["Hari Anak Nasional", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145456/752609454_18087963446431211_8160248853831571614_n.jpg.jpg", "https://www.instagram.com/p/DbHoFBPJAOR/", "Oona", "Feed", ""],
+  ["Dana Darurat", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145494/753287894_18087788018431211_786577686132464498_n.jpg.jpg", "https://www.instagram.com/p/DbDTPCECV5X/", "Oona", "Feed, Carousel", ""],
+  ["Liburan ke Jepang", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145532/746540816_18087218096431211_3811379138676344561_n.jpg.jpg", "https://www.instagram.com/p/Da1_WctCf2c/", "Oona", "Feed, Carousel", ""],
+  ["Kesebelasan Oona", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145641/741745682_18086253992431211_4201557762734123591_n.jpg.jpg", "https://www.instagram.com/p/Dae7wzDpCYX/", "Oona", "Feed", ""],
+  ["Tebak Tempat Wisata", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145595/730275074_18084970349431211_2134803872760055022_n.jpg.jpg", "https://www.instagram.com/p/DaASPC1pMX0/", "Oona", "Feed", ""],
+  ["HUT Jakarta", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145683/728266079_18084605036431211_485066886490053019_n.jpg.jpg", "https://www.instagram.com/p/DZ26KFASvK5/", "Oona", "Feed", ""],
+  ["Hari Motor Sedunia", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789145725/725165623_18084347213431211_6978067762580988678_n.jpg.jpg", "https://www.instagram.com/p/DZ1Ccf8Cftj/", "Oona", "Feed, Carousel", ""],
+  ["Think Outside the Box", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLQLRsuDWtc3dWqthvnFKEvEovVXersE0_MJb5j2ZvrcfCMSVyvs-N3A3_9tR4jENHKncGU0OPBaenY_j4w3yQRT_OwgWQYXeqHoHIoP6hJo313UBhhWxrZdokmFIkyJhxpZpDBkAqZWFeHXa2fv2hJHLggi8uhktBCEf1OKEBjRZcSWW9R8iYqseebyJZ/s621/porto.png", "https://desain.bahnoo.com/2026/07/cover-buku-think-outside-box.html", "Bahnoo", "Cover Buku", ""],
+  ["Serat Damar Ati saha Paralima", "https://down-id.img.susercontent.com/id-11134207-81ztm-mevhfgudgnicd9", "https://www.bahnoo.my.id/2026/08/serat-damar-ati-saha-paralima.html", "Bahnoo", "Cover Buku", ""],
+  ["Dalam Persimpangan Jalan", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnT_8uQOBOwt4kNux6A87MsxJLLP_8-lfkJsyWr7Rz3fRl29_WASEDSY4xsKniOjUWE50SCZfum6uveaw0gX95tljW7M0q7KbzKpSM3JIUvHLociXX8zcgtNQ_j7NisxDwkAk2wYLd7fN6L07B3pXlZLpMnkQFm6o8avE6sCnz97BnrtZxTdlrwdoJ3x8/s1606/6111526_29.png", "https://www.bahnoo.my.id/2026/06/dalam-persimpangan-jalan-pada-mata.html", "Bahnoo", "Cover Buku", ""],
+  ["Dasar-Dasar Aksara Paku", "https://down-id.img.susercontent.com/id-11134207-8224u-mjgf3om9iarn03", "https://www.bahnoo.my.id/2026/01/dasar-dasar-aksara-paku.html", "Bahnoo", "Cover Buku", ""],
+  ["Gagalnya Transportasi Umum Kita", "https://down-id.img.susercontent.com/id-11134207-822wo-mlre942tcm4hd6", "https://www.bahnoo.my.id/2026/03/gagalnya-transportasi-umum-kita.html", "Bahnoo", "Cover Buku", ""],
+  ["Kunjarakarna", "https://down-id.img.susercontent.com/id-11134207-82251-mh5xkv26xq1913", "https://www.bahnoo.my.id/2025/12/kakawin-kunjarakarna-dharmakathana.html", "Bahnoo", "Cover Buku", ""],
+  ["Ciplukan", "https://pbs.twimg.com/media/DYLKGKAWAAAGHif?format=webp&name=small", "https://x.com/GNFI/status/951438655897432064", "GNFI", "Feed", ""],
+  ["Onde-Onde", "https://pbs.twimg.com/media/DTQwafWX4AELMEQ?format=webp&name=small", "https://x.com/GNFI/status/951438655897432064", "GNFI", "Feed", ""],
+  ["Tempoyak", "", "https://web.facebook.com/goodnews.id/photos/infografis-tempoyak-masakan-yang-berasal-dari-buah-durian-yang-difermentasi-temp/3301497029875994/", "GNFI", "Feed, Infografis", ""],
+  ["Papeda", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146006/650844244_35240923958839886_8599435047961954911_n.jpg.jpg", "https://web.facebook.com/goodnews.id/posts/mini-infografis-papeda-makanan-khas-yang-unik-nan-lezat-dari-papua-papeda-adalah/2066286466730396/", "GNFI", "Feed, Infografis", ""],
+  ["Nisan Kuno", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146049/624445101_18119641513509244_776621844663067656_n.jpg.jpg", "https://www.instagram.com/p/CU1bbWUJF2c/", "Pribadi", "Ilustrasi", ""],
+  ["Naga Giri Gresik", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146090/624818455_18092265052821001_590747390007575385_n.jpg.jpg", "https://www.instagram.com/aldiladwiki/p/CgR6hJupE19/", "Pribadi", "Ilustrasi", ""],
+  ["Slank", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146132/617230914_18066929072444071_2687369278083328937_n.jpg.jpg", "https://www.instagram.com/p/CG-QbSqp61F/", "Pribadi", "Cover Buku", ""],
+  ["Toxic Inferiority", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146170/619552706_18091094383832692_1191243324619106648_n.jpg.jpg", "https://www.instagram.com/p/CH4TJn7Jppg/", "Pribadi", "Cover Buku", ""],
+  ["Tijitibeh", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146207/621386520_18116062474611348_214220266442357598_n.jpg.jpg", "https://www.instagram.com/p/B9t3xN3pAQA/", "Pribadi", "Ilustrasi", ""],
+  ["Kalender SILOG 2019", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146246/648668498_18203135344330824_2668273741365787207_n.jpg.jpg", "https://www.instagram.com/p/BtLRTPAh5Q1/", "Pribadi", "Kalender", ""],
+  ["Aneka Masakan Mie", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146276/639782823_18567669523038620_6537393752565503997_n.jpg.jpg", "https://www.instagram.com/p/Bo_bUIXnRJE/", "Pribadi", "Feed", ""],
+  ["Artwork", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146316/629732514_18376563181092766_6031009053469905463_n.jpg.jpg", "https://www.instagram.com/p/Bd5AB2BFtMe/", "Pribadi", "Feed", ""],
+  ["Tamba Ati", "https://res.cloudinary.com/iw92fhyf/image/upload/v1789146352/639752695_18555248341031298_5132649129156396562_n.jpg.jpg", "https://www.instagram.com/p/BVPlZL-BXwk/", "Pribadi", "Feed", ""],
+  ["Semboyan Provinsi di Sumatra", "https://res.cloudinary.com/iw92fhyf/image/upload/v1793266224/33079105_2411210378904668_1998779635260719104_n.jpg.jpg", "https://web.facebook.com/goodnews.id/photos/mini-infografis-semboyan-provinsi-provinsi-di-sumatrakawan-gnfi-ada-yang-tinggal/2411210375571335/", "GNFI", "Feed, Infografis", ""],
+  ["Selamat Pagi di Papua", "", "https://x.com/GNFI/status/903996184985034752", "GNFI", "Feed", ""],
+  ["Lanskap dan Perilaku Pengguna Internet Indonesia", "", "https://www.goodnewsfromindonesia.id/infographic/lanskap-dan-perilaku-pengguna-internet-indonesia", "GNFI", "Infografis", ""],
+  ["Menjadi Penguasa Telekomunikasi di Asia Tenggara", "", "https://in.pinterest.com/pin/395261304781788613/", "GNFI", "Infografis", ""],
+  ["10 Provinsi Paling Bahagia di Indonesia", "", "https://x.com/GNFI/status/957976750675415040", "GNFI", "Feed", ""],
+  ["Kerajaan-kerajaan Islam di Indonesia", "", "https://id.pinterest.com/pin/395261304781791510/", "GNFI", "Infografis", ""],
+  ["13 Kota Tertua di Indonesia", "", "https://web.facebook.com/goodnews.id/posts/mini-infografis-13-kota-tertua-di-indonesia-gnfi/2246909645334743/", "GNFI", "Feed, Infografis", ""],
+  ["Serial Seed", "", "https://99designs.com/logo-design/contests/creative-logo-startup-company-funding-helping-young-companies-754911", "99designs", "Logo", ""]
 ];
 
 const KATEGORI = [['klien','Klien'],['jenis','Jenis'],['software','Software']];
@@ -284,20 +343,32 @@ function jadikanItem(r){
   return { judul:r[0]||'', gambar:r[1]||'', url:r[2]||'', klien:pisah(r[3]), jenis:pisah(r[4]), software:pisah(r[5]) };
 }
 
-async function muat(){
-  let pesan = '';
-  if (SHEET_CSV_URL){
-    try{
-      const res = await fetch(SHEET_CSV_URL);
-      if (!res.ok) throw 0;
-      const rows = bacaCSV(await res.text()).slice(1).filter(r => r[0]);
-      data = rows.map(jadikanItem);
-    }catch(e){ pesan = 'Data terbaru gagal dimuat, menampilkan sebagian karya. '; }
-  }
-  /* Cadangan: hanya dipakai kalau sheet gagal dimuat. Tag software dikosongkan supaya tidak menampilkan data tebakan. */
-  if (!data.length) data = CONTOH.map(r => jadikanItem(SHEET_CSV_URL ? [...r.slice(0,5), ''] : r));
+const KUNCI_CACHE = 'karya-cache-v1';
+
+function pakaiBaris(rows, pesan=''){
+  data = rows.filter(r => r[0]).map(jadikanItem);
   buatFilter();
   tampilkan(pesan);
+}
+
+async function muat(){
+  /* 1. Tampilkan langsung: data tersimpan dari kunjungan sebelumnya, atau salinan bawaan halaman. */
+  let teksLama = null;
+  try{ teksLama = localStorage.getItem(KUNCI_CACHE); }catch(e){}
+  if (teksLama) pakaiBaris(bacaCSV(teksLama).slice(1));
+  else pakaiBaris(SALINAN);
+
+  /* 2. Ambil data terbaru dari Google Sheets di belakang layar (bisa makan beberapa detik). */
+  if (!SHEET_CSV_URL) return;
+  try{
+    const res = await fetch(SHEET_CSV_URL);
+    if (!res.ok) throw 0;
+    const teks = await res.text();
+    const rows = bacaCSV(teks).slice(1);
+    if (!rows.some(r => r[0])) throw 0;
+    try{ localStorage.setItem(KUNCI_CACHE, teks); }catch(e){}
+    if (teks !== teksLama) pakaiBaris(rows);
+  }catch(e){ /* tetap pakai data yang sudah tampil */ }
 }
 
 function punya(d, kat, nilai){ return kat === 'grup' ? d.software.some(sw => grupDari(sw).includes(nilai)) : d[kat].includes(nilai); }
@@ -332,7 +403,7 @@ function kartu(d, i){
   const jenis = d.jenis.slice(0, MAKS_BADGE_JENIS);
   const sisa = d.jenis.length - jenis.length;
   return `<article class="card" data-i="${i}" tabindex="0" aria-label="${esc(d.judul)}">
-    <div class="thumb"><img src="${esc(kecilkan(d.gambar))}" alt="${esc(d.judul)}" loading="lazy"></div>
+    <div class="thumb${d.gambar?'':' rusak'}"><img src="${esc(kecilkan(d.gambar))}" alt="${esc(d.judul)}" loading="lazy"></div>
     <div class="isi">
       <span class="klien">${esc(d.klien.join(', '))}</span>
       <h3 class="judul">${esc(d.judul)}</h3>
