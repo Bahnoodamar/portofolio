@@ -154,6 +154,10 @@ dialog{border:0;border-radius:14px;padding:0;max-width:min(860px,94vw);width:100
 dialog::backdrop{background:rgba(10,10,12,.6)}
 .dlg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 .dlg img{width:100%;height:100%;max-height:80vh;object-fit:contain;background:#111}
+.dlg .media{background:#111;display:grid;place-items:center;min-height:0}
+.dlg iframe{border:0;display:block;width:100%;aspect-ratio:16/9}
+.dlg iframe.tegak{width:auto;height:min(80vh,720px);aspect-ratio:9/16;max-width:100%}
+@media(max-width:700px){.dlg iframe.tegak{height:min(70vh,640px)}}
 .dlg .ket{padding:22px;display:flex;flex-direction:column;gap:14px}
 .dlg h2{margin:0;font-size:22px;line-height:1.25}
 .grup b{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;font-weight:600}
@@ -341,6 +345,10 @@ const KATEGORI = [['klien','Klien'],['jenis','Jenis'],['software','Software']];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pisah = s => (s||'').split(',').map(x=>x.trim()).filter(Boolean);
+/* Ambil ID video YouTube dari link watch?v=, youtu.be/, atau shorts/. */
+const idYouTube = u => { const m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(u || ''); return m ? m[1] : ''; };
+/* Gambar pratinjau: pakai kolom gambar; kalau kosong dan link-nya YouTube, pakai thumbnail YouTube. */
+const gambarDari = d => d.gambar || (idYouTube(d.url) ? `https://i.ytimg.com/vi/${idYouTube(d.url)}/hqdefault.jpg` : '');
 const kecilkan = u => u.includes('res.cloudinary.com') ? u.replace(/\/upload\/(f_auto,q_auto\/)?/, '/upload/f_auto,q_auto,w_600/') : u;
 
 let data = [], aktif = null; // aktif = {kat:'jenis', nilai:'Motion'} atau null
@@ -446,14 +454,16 @@ function cocok(d){ return !aktif || punya(d, aktif.kat, aktif.nilai); }
 function isAktif(kat, v){ return aktif && aktif.kat===kat && aktif.nilai===v ? ' aktif' : ''; }
 
 /* Jenis karya yang diberi tanda tombol putar di gambar pratinjau. */
-const JENIS_VIDEO = ['Video','Reels','Motion','YouTube'];
+const JENIS_VIDEO = ['Video','Reels','Motion','YouTube','Story'];
+/* Jenis yang videonya diputar tegak (9:16) di jendela detail. */
+const JENIS_TEGAK = ['Story','Reels'];
 const adaVideo = d => d.jenis.some(j => JENIS_VIDEO.includes(j));
 
 function kartu(d, i){
   const jenis = d.jenis.slice(0, MAKS_BADGE_JENIS);
   const sisa = d.jenis.length - jenis.length;
   return `<article class="card" data-i="${i}" tabindex="0" aria-label="${esc(d.judul)}">
-    <div class="thumb${d.gambar?'':' rusak'}"><img src="${esc(kecilkan(d.gambar))}" alt="${esc(d.judul)}" loading="lazy">${adaVideo(d)?'<span class="putar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.6-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></svg></span>':''}</div>
+    <div class="thumb${gambarDari(d)?'':' rusak'}"><img src="${esc(kecilkan(gambarDari(d)))}" alt="${esc(d.judul)}" loading="lazy">${adaVideo(d)?'<span class="putar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.6-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></svg></span>':''}</div>
     <div class="isi">
       <div class="atas"><span class="klien">${esc(d.klien.join(', '))}</span>${d.tanggal?`<time class="tgl" datetime="${esc(d.tanggal)}">${esc(formatTanggal(d.tanggal))}</time>`:''}</div>
       <h3 class="judul">${esc(d.judul)}</h3>
@@ -484,8 +494,13 @@ function buka(i){
   const d = data[i];
   const grup = KATEGORI.filter(([k])=>d[k].length).map(([k,label]) =>
     `<div class="grup"><b>${label}</b><div>${d[k].map(v=>`<button class="tag" data-kat="${k}" data-nilai="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`).join('');
-  $('dlgIsi').innerHTML = `<img src="${esc(d.gambar.replace('/upload/f_auto,q_auto/','/upload/').replace('/upload/','/upload/f_auto,q_auto,w_1200/'))}" alt="${esc(d.judul)}">
-    <div class="ket"><h2>${esc(d.judul)}</h2>${d.tanggal?`<time class="tgl" datetime="${esc(d.tanggal)}">${esc(formatTanggal(d.tanggal, true))}</time>`:''}${grup}${d.url?`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Lihat karya asli</a>`:''}</div>`;
+  const yt = idYouTube(d.url);
+  const tegak = /\/shorts\//.test(d.url) || d.jenis.some(j => JENIS_TEGAK.includes(j));
+  const media = yt
+    ? `<div class="media"><iframe class="${tegak?'tegak':''}" src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1" title="${esc(d.judul)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+    : `<img src="${esc(gambarDari(d).replace('/upload/f_auto,q_auto/','/upload/').replace('/upload/','/upload/f_auto,q_auto,w_1200/'))}" alt="${esc(d.judul)}">`;
+  $('dlgIsi').innerHTML = `${media}
+    <div class="ket"><h2>${esc(d.judul)}</h2>${d.tanggal?`<time class="tgl" datetime="${esc(d.tanggal)}">${esc(formatTanggal(d.tanggal, true))}</time>`:''}${grup}${d.url?`<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">${yt ? 'Buka di YouTube' : 'Lihat karya asli'}</a>`:''}</div>`;
   $('dlg').showModal();
 }
 
@@ -500,6 +515,7 @@ document.addEventListener('keydown', e => {
   if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); buka(+c.dataset.i); }
 });
 $('tutup').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('close', () => { $('dlgIsi').innerHTML = ''; });
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
 
 const BULAN='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
