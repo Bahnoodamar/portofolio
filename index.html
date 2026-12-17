@@ -130,6 +130,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--bg)}
 .ico{width:26px;height:26px;border-radius:6px;border:1px solid var(--ink);background:none;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0;letter-spacing:-.02em}
 .ico:hover{filter:brightness(1.12)}
 .ico.aktif{outline:2px solid var(--accent);outline-offset:2px}
+.ico.bulat{border-radius:50%}
 :root{--garis-putih:#16161a}
 @media (prefers-color-scheme:dark){:root:not([data-tema=terang]){--garis-putih:#ffffff}}
 :root[data-tema=gelap]{--garis-putih:#ffffff}
@@ -232,6 +233,8 @@ const WARNA = {
   // 3D: abu kebiruan
   '3ds Max':['#334155','#ffffff'],'SketchUp':['#64748b','#ffffff'],'AutoCAD':['#94a3b8','#0f172a']
 };
+/* Software yang ikonnya berbentuk lingkaran, bukan kotak. */
+const BULAT = ['Generative AI'];
 const gayaIkon = v => WARNA[v] ? ` style="background:${WARNA[v][0]};color:${WARNA[v][1]};border-color:${WARNA[v][0]==='#ffffff'?'var(--garis-putih)':WARNA[v][0]}"` : '';
 
 /* Kelompok software. Satu software boleh masuk lebih dari satu kelompok
@@ -416,7 +419,7 @@ function kartu(d, i){
       <h3 class="judul">${esc(d.judul)}</h3>
       <div class="meta">
         <div class="tags">${jenis.map(v=>`<button class="tag${isAktif('jenis',v)}" data-kat="jenis" data-nilai="${esc(v)}">${esc(v)}</button>`).join('')}${sisa>0?`<span class="lebih">+${sisa}</span>`:''}</div>
-        <div class="sw">${d.software.map(v=>`<button class="ico${isAktif('software',v)}"${gayaIkon(v)} data-kat="software" data-nilai="${esc(v)}" title="${esc(v)}" aria-label="${esc(v)}">${esc(IKON[v]||v.slice(0,2))}</button>`).join('')}</div>
+        <div class="sw">${d.software.map(v=>`<button class="ico${BULAT.includes(v)?' bulat':''}${isAktif('software',v)}"${gayaIkon(v)} data-kat="software" data-nilai="${esc(v)}" title="${esc(v)}" aria-label="${esc(v)}">${esc(IKON[v]||v.slice(0,2))}</button>`).join('')}</div>
       </div>
     </div>
   </article>`;
