@@ -348,7 +348,7 @@ const pisah = s => (s||'').split(',').map(x=>x.trim()).filter(Boolean);
 /* Ambil ID video YouTube dari link watch?v=, youtu.be/, atau shorts/. */
 const idYouTube = u => { const m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(u || ''); return m ? m[1] : ''; };
 /* Gambar pratinjau: pakai kolom gambar; kalau kosong dan link-nya YouTube, pakai thumbnail YouTube. */
-const gambarDari = d => d.gambar || (idYouTube(d.url) ? `https://i.ytimg.com/vi/${idYouTube(d.url)}/hqdefault.jpg` : '');
+const gambarDari = d => d.gambar || (idYouTube(d.url) ? `https://i.ytimg.com/vi/${idYouTube(d.url)}/${d.jenis.includes('Short') ? 'oardefault' : 'hqdefault'}.jpg` : '');
 const kecilkan = u => u.includes('res.cloudinary.com') ? u.replace(/\/upload\/(f_auto,q_auto\/)?/, '/upload/f_auto,q_auto,w_600/') : u;
 
 let data = [], aktif = null; // aktif = {kat:'jenis', nilai:'Motion'} atau null
@@ -453,10 +453,11 @@ function buatFilter(){
 function cocok(d){ return !aktif || punya(d, aktif.kat, aktif.nilai); }
 function isAktif(kat, v){ return aktif && aktif.kat===kat && aktif.nilai===v ? ' aktif' : ''; }
 
-/* Jenis karya yang diberi tanda tombol putar di gambar pratinjau. */
-const JENIS_VIDEO = ['Video','Reels','Motion','YouTube','Story'];
-/* Jenis yang videonya diputar tegak (9:16) di jendela detail. */
-const JENIS_TEGAK = ['Story','Reels'];
+/* Tombol putar di gambar pratinjau: semua karya bertag Video. */
+const JENIS_VIDEO = ['Video'];
+/* Link YouTube diputar langsung di jendela detail hanya kalau bertag YouTube (mendatar 16:9) atau Short (tegak 9:16). */
+const JENIS_YOUTUBE = ['YouTube','Short'];
+const JENIS_TEGAK = ['Short'];
 const adaVideo = d => d.jenis.some(j => JENIS_VIDEO.includes(j));
 
 function kartu(d, i){
@@ -478,7 +479,7 @@ function kartu(d, i){
 function tampilkan(pesan=''){
   const hasil = data.map((d,i)=>[d,i]).filter(([d])=>cocok(d));
   $('grid').innerHTML = hasil.map(([d,i])=>kartu(d,i)).join('') || '<p>Belum ada karya untuk tag ini.</p>';
-  $('grid').querySelectorAll('.thumb img').forEach(img => img.addEventListener('error', () => img.parentElement.classList.add('rusak'), {once:true}));
+  $('grid').querySelectorAll('.thumb img').forEach(img => img.addEventListener('error', function gagal(){ if (img.src.includes('/oardefault.jpg')) { img.src = img.src.replace('/oardefault.jpg','/hqdefault.jpg'); return; } img.removeEventListener('error', gagal); img.parentElement.classList.add('rusak'); }));
   $('status').innerHTML = esc(pesan) + (aktif
     ? `<span><strong>${esc(aktif.kat==='grup' ? 'Semua karya '+aktif.nilai.toLowerCase() : aktif.nilai)}</strong> · ${hasil.length} karya</span><button class="reset" id="reset">Tampilkan semua</button>`
     : `<span>Menampilkan <strong>${hasil.length}</strong> karya</span>`);
@@ -494,8 +495,8 @@ function buka(i){
   const d = data[i];
   const grup = KATEGORI.filter(([k])=>d[k].length).map(([k,label]) =>
     `<div class="grup"><b>${label}</b><div>${d[k].map(v=>`<button class="tag" data-kat="${k}" data-nilai="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`).join('');
-  const yt = idYouTube(d.url);
-  const tegak = /\/shorts\//.test(d.url) || d.jenis.some(j => JENIS_TEGAK.includes(j));
+  const yt = d.jenis.some(j => JENIS_YOUTUBE.includes(j)) ? idYouTube(d.url) : '';
+  const tegak = d.jenis.some(j => JENIS_TEGAK.includes(j));
   const media = yt
     ? `<div class="media"><iframe class="${tegak?'tegak':''}" src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1" title="${esc(d.judul)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
     : `<img src="${esc(gambarDari(d).replace('/upload/f_auto,q_auto/','/upload/').replace('/upload/','/upload/f_auto,q_auto,w_1200/'))}" alt="${esc(d.judul)}">`;
